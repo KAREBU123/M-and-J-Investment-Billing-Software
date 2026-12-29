@@ -26,6 +26,9 @@ Set options with environment variables (see `.env.example`), e.g. `PORT`, `APP_T
 Role/branch permissions (`GATES`, RBAC) are enforced server-side exactly as before.
 After editing `src/JavaScript.html`, `src/CSS.html` or `src/index.html`, run `npm run build`.
 
+## Deploy a public demo on Render
+The repository includes a `render.yaml` Blueprint for a free web service. In Render, create a new Blueprint Instance from this repository and deploy it. Render supplies a generated `ADMIN_INITIAL_PASSWORD`; find it in the service's Environment settings and sign in as `admin@demo.com`. The app uses `/tmp` storage on the free plan, so records and uploads can be erased on restart or redeploy. This is demo-only, not suitable for real billing data. GitHub Pages cannot run this app because its API needs the Express server.
+
 ## Before going live
 - Passwords are stored in plain text (as in the original). Hash them (bcrypt) before real use.
 - `db.json` is fine for one small business on one server; move to SQLite/PostgreSQL for heavier use.
