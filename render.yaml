@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mj-investment-billing-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/mj-investment-billing-data
+      - key: ADMIN_INITIAL_PASSWORD
+        generateValue: true

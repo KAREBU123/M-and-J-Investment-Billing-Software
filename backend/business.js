@@ -44,7 +44,7 @@ function setup() {
 }
 
 const ADMIN_EMAIL = 'admin@demo.com';   // login is not case-sensitive: Admin@demo.com works too
-const ADMIN_PASSWORD = 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_INITIAL_PASSWORD || 'admin';
 const KEEP = ['Users', 'App_Settings', 'Branches', 'Roles'];
 
 /** Clean start: all tables, roles, Main Branch and default settings, but NO business data and ONE admin user. */
